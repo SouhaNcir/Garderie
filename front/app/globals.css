@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Base input styling */
+.input {
+  @apply w-full px-4 py-2
+    border border-slate-200
+    rounded-lg
+    text-slate-900
+    placeholder-slate-400
+    shadow-sm;
+
+  @apply focus:outline-none
+    focus:border-emerald-500
+    focus:ring-2
+    focus:ring-emerald-100;
+
+  @apply transition-all duration-200;
+
+  font-size: 14px;
+}
+
+.input:hover {
+  @apply border-slate-400;
+}
+
+.input:disabled {
+  @apply bg-slate-100 text-slate-500 cursor-not-allowed;
+}
+
+/* Textarea styling */
+textarea.input {
+  @apply resize-none;
+}
+
+/* Button styling */
+button {
+  @apply transition-all duration-200;
+}
+
+button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Media preferences */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+
+  .input {
+    @apply bg-slate-800 text-white border-slate-700;
+  }
+
+  .input:hover {
+    @apply border-slate-600;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Source Sans Pro",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-lg;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
